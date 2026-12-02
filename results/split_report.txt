@@ -1,13 +1,16 @@
-Tong anh goc: 1800
-Loai anh trung: data\NEU-DET\train\images\patches\patches_105.jpg (giong data\NEU-DET\train\images\patches\patches_101.jpg)
-Sau khi loai trung: 1799
+NEU: tong anh goc 1800
+Loai anh trung: patches_105.jpg (giong patches_101.jpg)
+NEU: sau khi loai trung 1799
+Chia tap NEU giong het lan truoc: True
+Chua co anh tu chup trong data\raw_tuchup, chi dung NEU
 
-lop                 train    val   test   tong
-crazing               210     45     45    300
-inclusion             210     45     45    300
-patches               209     45     45    299
-pitted_surface        210     45     45    300
-rolled-in_scale       210     45     45    300
-scratches             210     45     45    300
-TONG                 1259    270    270   1799
+lop           train    val   test   tong
+nut_ran         210     45     45    300
+ro_mat          210     45     45    300
+tap_chat        210     45     45    300
+vay_can         210     45     45    300
+vet_loang       209     45     45    299
+xuoc            210     45     45    300
+TONG           1259    270    270   1799
+Theo nguon: {'neu': 1799}
 Seed: 223332813
