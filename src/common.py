@@ -13,18 +13,14 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "processed"
 MODELS = ROOT / "models"
 RESULTS = ROOT / "results"
-CLASSES = [
-    "crazing",
-    "inclusion",
-    "patches",
-    "pitted_surface",
-    "rolled-in_scale",
-    "scratches",
-]
 EXTS = {".jpg", ".jpeg", ".png", ".bmp"}
 MEAN = [0.485, 0.456, 0.406]
 STD = [0.229, 0.224, 0.225]
 HEAD = {"cnn": "classifier", "resnet18": "fc", "mobilenet_v3_small": "classifier"}
+
+
+def find_classes():
+    return sorted(p.name for p in (DATA / "train").iterdir() if p.is_dir())
 
 
 def set_seed(seed=SEED):
@@ -35,10 +31,18 @@ def set_seed(seed=SEED):
 
 
 class SurfaceDataset(Dataset):
-    def __init__(self, split, transform):
+    def __init__(self, split, transform, classes=None):
+        self.classes = classes if classes is not None else find_classes()
+        base = DATA / split
+        extra = [p.name for p in base.iterdir() if p.is_dir() and p.name not in self.classes]
+        if extra:
+            print("Canh bao: bo qua thu muc khong thuoc lop nao:", extra)
         self.samples = []
-        for idx, cls in enumerate(CLASSES):
-            for f in sorted((DATA / split / cls).iterdir()):
+        for idx, cls in enumerate(self.classes):
+            folder = base / cls
+            if not folder.exists():
+                continue
+            for f in sorted(folder.iterdir()):
                 if f.suffix.lower() in EXTS:
                     self.samples.append((f, idx))
         self.transform = transform
@@ -95,7 +99,7 @@ def build_transforms(img_size, aug):
 
 
 class SimpleCNN(nn.Module):
-    def __init__(self, num_classes=6, dropout=0.3):
+    def __init__(self, num_classes, dropout=0.3):
         super().__init__()
 
         def block(cin, cout):
@@ -118,8 +122,8 @@ class SimpleCNN(nn.Module):
         return self.classifier(self.pool(self.features(x)))
 
 
-def build_model(arch, pretrained=False, freeze=False, dropout=0.3):
-    n = len(CLASSES)
+def build_model(arch, num_classes, pretrained=False, freeze=False, dropout=0.3):
+    n = num_classes
     if arch == "cnn":
         model = SimpleCNN(n, dropout)
     elif arch == "resnet18":

@@ -23,7 +23,7 @@ class Classifier:
     def __init__(self, name="resnet18_strong", device=None):
         self.device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
         ckpt = torch.load(MODELS / f"{name}.pt", map_location=self.device, weights_only=False)
-        self.model = build_model(ckpt["arch"])
+        self.model = build_model(ckpt["arch"], len(ckpt["classes"]))
         self.model.load_state_dict(ckpt["model_state"])
         self.model.to(self.device).eval()
         self.classes = ckpt["classes"]
