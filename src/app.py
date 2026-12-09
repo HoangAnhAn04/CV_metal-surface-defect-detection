@@ -6,7 +6,7 @@ from tkinter import filedialog, messagebox, ttk
 import cv2
 from PIL import Image, ImageTk
 
-from common import DATA, MODELS, RESULTS
+from common import CLASSES, DATA, MODELS, RESULTS
 from infer import Classifier, draw_result, list_images, read_image, save_image
 
 CAM_W = 480
@@ -69,10 +69,9 @@ class App:
         self.thr_text.pack(side="left")
         ttk.Label(bar2, text="Nhãn thật:").pack(side="left", padx=(12, 0))
         self.label_var = tk.StringVar()
-        self.label_box = ttk.Combobox(
-            bar2, textvariable=self.label_var, values=self.clf.classes, state="readonly", width=16
-        )
-        self.label_box.pack(side="left", padx=4)
+        ttk.Combobox(
+            bar2, textvariable=self.label_var, values=CLASSES, state="readonly", width=16
+        ).pack(side="left", padx=4)
         ttk.Button(bar2, text="Lưu ROI webcam", command=self.save_roi).pack(side="left", padx=2)
 
         self.view = ttk.Frame(self.root)
@@ -105,7 +104,6 @@ class App:
 
     def change_model(self, _):
         self.clf = Classifier(self.model_var.get())
-        self.label_box.configure(values=self.clf.classes)
         self.smoothed = None
         if self.cap is None and self.last_bgr is not None:
             self.render_image()

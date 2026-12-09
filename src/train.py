@@ -12,6 +12,7 @@ import torch.nn as nn
 from torch.utils.data import DataLoader
 
 from common import (
+    CLASSES,
     MODELS,
     RESULTS,
     SEED,
@@ -91,7 +92,7 @@ def main():
 
     train_tf, eval_tf = build_transforms(args.img_size, args.aug)
     train_ds = SurfaceDataset("train", train_tf)
-    val_ds = SurfaceDataset("val", eval_tf, train_ds.classes)
+    val_ds = SurfaceDataset("val", eval_tf)
     gen = torch.Generator()
     gen.manual_seed(SEED)
     train_loader = DataLoader(
@@ -110,9 +111,8 @@ def main():
         pin_memory=device.type == "cuda",
     )
     print(f"Train: {len(train_ds)} anh | Val: {len(val_ds)} anh")
-    print("Cac lop:", train_ds.classes)
 
-    model = build_model(args.arch, len(train_ds.classes), args.pretrained, args.freeze, args.dropout).to(device)
+    model = build_model(args.arch, args.pretrained, args.freeze, args.dropout).to(device)
     total_params = sum(p.numel() for p in model.parameters())
     trainable = [p for p in model.parameters() if p.requires_grad]
     print(f"Tham so: {total_params:,} | Huan luyen: {sum(p.numel() for p in trainable):,}")
@@ -158,7 +158,7 @@ def main():
                     "model_state": model.state_dict(),
                     "arch": args.arch,
                     "img_size": args.img_size,
-                    "classes": train_ds.classes,
+                    "classes": CLASSES,
                     "config": vars(args),
                     "epoch": epoch,
                     "val_acc": va_acc,

@@ -11,7 +11,7 @@ RUNS = 100
 
 def load(name, device):
     ckpt = torch.load(MODELS / f"{name}.pt", map_location=device, weights_only=False)
-    model = build_model(ckpt["arch"], len(ckpt["classes"]))
+    model = build_model(ckpt["arch"])
     model.load_state_dict(ckpt["model_state"])
     return model.to(device).eval(), ckpt["img_size"]
 
