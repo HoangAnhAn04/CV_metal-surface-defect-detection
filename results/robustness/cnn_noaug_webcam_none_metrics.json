@@ -1,0 +1,14 @@
+{
+  "model": "cnn_noaug",
+  "split": "webcam",
+  "perturb": "none",
+  "n": 120,
+  "correct": 24,
+  "accuracy": 0.2,
+  "ci95_low": 0.13824380919983048,
+  "ci95_high": 0.2803683534337273,
+  "macro_precision": 0.11221539898010487,
+  "macro_recall": 0.19999999999999998,
+  "macro_f1": 0.1151463963963964,
+  "wrong": 96
+}

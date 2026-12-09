@@ -1,0 +1,23 @@
+Mo hinh: cnn_noaug | tap: webcam | bien doi: none
+Dung 24/120 | acc 0.2000 | CI95 [0.1382, 0.2804]
+
+              precision    recall  f1-score   support
+
+     nut_ran     0.0000    0.0000    0.0000        20
+    tap_chat     0.4167    0.2500    0.3125        20
+   vet_loang     0.0000    0.0000    0.0000        20
+      ro_mat     0.0588    0.0500    0.0541        20
+     vay_can     0.0000    0.0000    0.0000        20
+        xuoc     0.1978    0.9000    0.3243        20
+
+    accuracy                         0.2000       120
+   macro avg     0.1122    0.2000    0.1151       120
+weighted avg     0.1122    0.2000    0.1151       120
+
+Confusion matrix:
+[[ 0  0  0 16  0  4]
+ [ 0  5  0  0  0 15]
+ [ 0  0  0  0  0 20]
+ [ 0  2  0  1  0 17]
+ [ 0  3  0  0  0 17]
+ [ 0  2  0  0  0 18]]

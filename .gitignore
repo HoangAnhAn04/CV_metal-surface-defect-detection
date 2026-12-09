@@ -70,3 +70,9 @@ desktop.ini
 archive_v1/processed/
 archive_v1/models/
 results_multiclass_backup/
+
+# Local evidence and demo outputs
+results/evidence/
+results/demo_check/
+results/screens/
+results/predictions/

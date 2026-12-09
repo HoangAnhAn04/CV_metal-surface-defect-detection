@@ -1,0 +1,7 @@
+﻿Mô hình,Đúng,Tổng,Accuracy (%),CI95 dưới (%),CI95 trên (%),Macro Precision (%),Macro Recall (%),Macro F1 (%),Sai
+CNN (augmentation cơ bản),30,120,25.0,18.11,33.44,12.84,25.0,16.2,90
+CNN (không augmentation),24,120,20.0,13.82,28.04,11.22,20.0,11.51,96
+CNN (augmentation mạnh),58,120,48.33,39.58,57.19,56.2,48.33,45.26,62
+ResNet18 (augmentation cơ bản),53,120,44.17,35.6,53.1,44.72,44.17,38.56,67
+ResNet18 (augmentation mạnh),116,120,96.67,91.74,98.7,97.03,96.67,96.65,4
+MobileNetV3 (augmentation mạnh),99,120,82.5,74.72,88.26,88.08,82.5,82.15,21

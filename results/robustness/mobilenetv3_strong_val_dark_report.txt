@@ -1,0 +1,23 @@
+Mo hinh: mobilenetv3_strong | tap: val | bien doi: dark
+Dung 264/270 | acc 0.9778 | CI95 [0.9524, 0.9898]
+
+              precision    recall  f1-score   support
+
+     nut_ran     1.0000    1.0000    1.0000        45
+    tap_chat     0.9184    1.0000    0.9574        45
+   vet_loang     0.9574    1.0000    0.9783        45
+      ro_mat     1.0000    1.0000    1.0000        45
+     vay_can     1.0000    0.9778    0.9888        45
+        xuoc     1.0000    0.8889    0.9412        45
+
+    accuracy                         0.9778       270
+   macro avg     0.9793    0.9778    0.9776       270
+weighted avg     0.9793    0.9778    0.9776       270
+
+Confusion matrix:
+[[45  0  0  0  0  0]
+ [ 0 45  0  0  0  0]
+ [ 0  0 45  0  0  0]
+ [ 0  0  0 45  0  0]
+ [ 0  0  1  0 44  0]
+ [ 0  4  1  0  0 40]]
