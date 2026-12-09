@@ -1,0 +1,14 @@
+{
+  "model": "mobilenetv3_strong",
+  "split": "webcam",
+  "perturb": "none",
+  "n": 120,
+  "correct": 99,
+  "accuracy": 0.825,
+  "ci95_low": 0.7472413105195714,
+  "ci95_high": 0.8825955132940744,
+  "macro_precision": 0.8808027437893956,
+  "macro_recall": 0.8249999999999998,
+  "macro_f1": 0.8215394323960331,
+  "wrong": 21
+}

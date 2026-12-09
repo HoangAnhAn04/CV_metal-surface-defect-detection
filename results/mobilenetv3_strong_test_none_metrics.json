@@ -1,0 +1,14 @@
+{
+  "model": "mobilenetv3_strong",
+  "split": "test",
+  "perturb": "none",
+  "n": 270,
+  "correct": 268,
+  "accuracy": 0.9925925925925926,
+  "ci95_low": 0.973398159331202,
+  "ci95_high": 0.9979663083026417,
+  "macro_precision": 0.9927536231884058,
+  "macro_recall": 0.9925925925925926,
+  "macro_f1": 0.9925491175491176,
+  "wrong": 2
+}
